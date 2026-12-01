@@ -1,28 +1,16 @@
-import express from 'express'
-import bcrypt from 'bcryptjs'
-import jwt from 'jsonwebtoken'
-import { env } from 'node:process'
-import User from '../models/User.js'
+import express from 'express';
+import bcrypt from 'bcryptjs';
+import jwt from 'jsonwebtoken';
+import { env } from 'node:process';
+import User from '../models/User.js';
+import { MAHARASHTRA_DISTRICTS } from '../../shared/maharashtraDistricts.js';
 
-const router = express.Router()
-
-const CITIES = [
-  'Mumbai',
-  'Pune',
-  'Nagpur',
-  'Nashik',
-  'Chhatrapati Sambhajinagar',
-  'Ratnagiri',
-  'Kolhapur',
-  'Jalgaon',
-  'Dharashiv',
-  'Akola',
-]
+const router = express.Router();
 
 function makeToken(user) {
   return jwt.sign({ id: user._id }, env.JWT_SECRET, {
     expiresIn: '7d',
-  })
+  });
 }
 
 function sendUser(res, user, status = 200) {
@@ -37,7 +25,7 @@ function sendUser(res, user, status = 200) {
       address: user.address,
       profilePicture: user.profilePicture || '',
     },
-  })
+  });
 }
 
 router.post('/register', async (req, res) => {
@@ -48,8 +36,7 @@ router.post('/register', async (req, res) => {
       email,
       password,
       address,
-    } = req.body
-
+    } = req.body;
     if (
       !name?.trim() ||
       !username?.trim() ||
@@ -57,37 +44,31 @@ router.post('/register', async (req, res) => {
       !password ||
       !address?.building?.trim() ||
       !address?.area?.trim() ||
-      !CITIES.includes(address?.city)
+      !MAHARASHTRA_DISTRICTS.includes(address?.district)
     ) {
       return res.status(400).json({
         message: 'Please complete all registration fields',
-      })
+      });
     }
-
     if (password.length < 6) {
       return res.status(400).json({
         message: 'Password must be at least 6 characters',
-      })
+      });
     }
-
-    const cleanUsername = username.trim().toLowerCase()
-    const cleanEmail = email.trim().toLowerCase()
-
+    const cleanUsername = username.trim().toLowerCase();
+    const cleanEmail = email.trim().toLowerCase();
     const existing = await User.findOne({
       $or: [
         { email: cleanEmail },
         { username: cleanUsername },
       ],
-    })
-
+    });
     if (existing) {
       return res.status(409).json({
         message: 'Email or username is already registered',
-      })
+      });
     }
-
-    const hashed = await bcrypt.hash(password, 10)
-
+    const hashed = await bcrypt.hash(password, 10);
     const user = await User.create({
       name: name.trim(),
       username: cleanUsername,
@@ -97,34 +78,31 @@ router.post('/register', async (req, res) => {
       address: {
         building: address.building.trim(),
         area: address.area.trim(),
-        city: address.city,
+        district: address.district,
+        city: address.district,
         state: 'Maharashtra',
       },
-    })
-
-    sendUser(res, user, 201)
+    });
+    sendUser(res, user, 201);
   } catch (err) {
-    res.status(500).json({ message: err.message })
+    res.status(500).json({ message: err.message });
   }
-})
+});
 
 router.post('/login', async (req, res) => {
   try {
-    const email = (req.body.email || '').trim().toLowerCase()
-    const { password } = req.body
-
-    const user = await User.findOne({ email })
-
+    const email = (req.body.email || '').trim().toLowerCase();
+    const { password } = req.body;
+    const user = await User.findOne({ email });
     if (!user || !(await bcrypt.compare(password || '', user.password))) {
       return res.status(401).json({
         message: 'Invalid email or password',
-      })
+      });
     }
-
-    sendUser(res, user)
+    sendUser(res, user);
   } catch (err) {
-    res.status(500).json({ message: err.message })
+    res.status(500).json({ message: err.message });
   }
-})
+});
 
-export default router
+export default router;
