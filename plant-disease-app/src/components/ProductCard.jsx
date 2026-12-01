@@ -24,8 +24,8 @@ function ProductCard({ product }) {
       {districtDiscount.discountPercent > 0 ? (
         <>
           <p className="price">
-            <del className="muted">n{product.price}</del>{' '}
-            n{(Number(product.price) * (1 - districtDiscount.discountPercent / 100)).toFixed(2)}
+            <del className="muted">₹{product.price}</del>{' '}
+            ₹{(Number(product.price) * (1 - districtDiscount.discountPercent / 100)).toFixed(2)}
             <small className="muted"> / {product.unit}</small>
           </p>
           <span className="badge">
@@ -34,7 +34,7 @@ function ProductCard({ product }) {
         </>
       ) : (
         <p className="price">
-          n{product.price} <small className="muted">/ {product.unit}</small>
+          ₹{product.price} <small className="muted">/ {product.unit}</small>
         </p>
       )}
       <button className="btn btn-small" onClick={handleAdd}>
