@@ -1,4 +1,4 @@
-import mongoose from 'mongoose'
+import mongoose from 'mongoose';
 
 const userSchema = new mongoose.Schema(
   {
@@ -19,17 +19,16 @@ const userSchema = new mongoose.Schema(
     },
     password: { type: String, required: true },
     role: { type: String, enum: ['user', 'admin'], default: 'user' },
-
     address: {
       building: { type: String, default: '' },
       area: { type: String, default: '' },
+      district: { type: String, default: '' },
       city: { type: String, default: '' },
       state: { type: String, default: 'Maharashtra' },
     },
-
     profilePicture: { type: String, default: '' },
   },
   { timestamps: true }
-)
+);
 
-export default mongoose.model('User', userSchema)
+export default mongoose.model('User', userSchema);

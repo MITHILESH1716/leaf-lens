@@ -1,0 +1,56 @@
+.district-picker {
+  position: relative;
+  z-index: 2;
+}
+
+.district-options {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  max-height: 240px;
+  overflow-y: auto;
+  margin: 4px 0 0;
+  padding: 5px;
+  list-style: none;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--card);
+  box-shadow: 0 8px 24px #0002;
+}
+
+.district-options button {
+  width: 100%;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 5px;
+  text-align: left;
+  color: var(--text);
+  background: transparent;
+  cursor: pointer;
+}
+
+.district-options button:hover,
+.district-options button:focus-visible {
+  outline: none;
+  background: var(--placeholder);
+}
+
+.district-empty {
+  padding: 10px;
+  color: var(--text-muted);
+}
+
+.district-dismiss {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  border: 0;
+  background: transparent;
+}
+
+.district-picker input,
+.district-picker ul {
+  z-index: 3;
+}
