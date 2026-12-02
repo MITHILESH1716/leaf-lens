@@ -28,9 +28,6 @@ function ProductCard({ product }) {
             ₹{(Number(product.price) * (1 - districtDiscount.discountPercent / 100)).toFixed(2)}
             <small className="muted"> / {product.unit}</small>
           </p>
-          <span className="badge">
-            {districtDiscount.discountPercent}% off in {districtDiscount.district}
-          </span>
         </>
       ) : (
         <p className="price">
